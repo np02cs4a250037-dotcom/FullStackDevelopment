@@ -1,0 +1,233 @@
+/* ---------- Basic reset and body ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  background-color: #f4f6fb;
+  color: #333;
+}
+
+a {
+  color: #2f5fd0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background-color: #2f5fd0;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.site-header h1 {
+  font-size: 2.5rem;
+}
+
+/* ---------- Navigation (Flexbox) ---------- */
+.navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background-color: #1e3f94;
+  padding: 12px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+
+.navbar a:hover {
+  background-color: #ffb703;
+  color: #222;
+}
+
+/* ---------- Page layout: main + sidebar (Grid) ---------- */
+.page-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.section h2 {
+  color: #1e3f94;
+  margin-bottom: 10px;
+  border-bottom: 3px solid #ffb703;
+  padding-bottom: 5px;
+}
+
+.section p,
+.section ul,
+.section ol {
+  margin-bottom: 12px;
+}
+
+.section ul,
+.section ol {
+  padding-left: 25px;
+}
+
+figure {
+  margin-top: 15px;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* ---------- Course cards (Grid) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #fafbff;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  background-color: #eef2ff;
+}
+
+/* ---------- Media (Flexbox column) ---------- */
+.media-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+audio {
+  width: 100%;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-box {
+  background-color: #fff8e1;
+  border: 1px solid #ffd54f;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.side-box h2 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #8a5a00;
+}
+
+.side-box ul {
+  padding-left: 20px;
+}
+
+/* ---------- Footer (Grid) ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background-color: #1b1b2f;
+  color: white;
+  padding: 30px 20px;
+}
+
+.site-footer a {
+  color: #ffb703;
+}
+
+.copyright {
+  grid-column: 1 / 4;   /* spans all 3 columns */
+  text-align: center;
+  border-top: 1px solid #555;
+  padding-top: 15px;
+}
+
+/* ---------- Tablet (max 900px) ---------- */
+@media (max-width: 900px) {
+  .page-layout {
+    grid-template-columns: 1fr;   /* sidebar goes below main */
+  }
+
+  .sidebar {
+    flex-direction: row;          /* sidebar boxes sit side by side */
+    flex-wrap: wrap;
+  }
+
+  .side-box {
+    flex: 1 1 250px;
+  }
+}
+
+/* ---------- Mobile (max 600px) ---------- */
+@media (max-width: 600px) {
+  .site-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .navbar {
+    flex-direction: column;       /* stack nav links */
+    gap: 5px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;   /* one card per row */
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .copyright {
+    grid-column: 1 / 2;
+  }
+
+  .sidebar {
+    flex-direction: column;
+  }
+}
